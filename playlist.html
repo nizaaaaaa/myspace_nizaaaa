@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Playlist – Nurul Aniza</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (for Back to Top icon) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F6F2E9;
+    color: #3B2F2F;
+    scroll-behavior: smooth;
+}
+
+/* ===== Overlay Background utama ===== */
+body::before {
+    content:'';
+    position: fixed;
+    inset:0;
+    background: url(images/background\ .jpg) center/cover no-repeat;
+    opacity: 0.5;
+    z-index:-1;
+}
+
+/* ===== Navigation ===== */
+nav {
+    width: 100%;
+    background: linear-gradient(90deg, #4A3425, #6B4F38);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+nav h2 {
+    font-family: 'Playfair Display', serif;
+    color: #F6F2E9;
+    font-size: 26px;
+}
+
+nav a {
+    color: #F6F2E9;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+    position: relative;
+}
+
+nav a::after {
+    content:'';
+    position:absolute;
+    width:0;
+    height:2px;
+    bottom:-4px;
+    left:0;
+    background:#88B04B;
+    transition:0.3s;
+}
+
+nav a:hover::after,
+nav a.active::after { width:100%; }
+
+/* ===== Header ===== */
+.header {
+    position: relative;
+    text-align: center;
+    padding: 120px 20px 80px;
+    color: #F6F2E9;
+    background: url(images/header\ playlist.jpg) center/cover no-repeat;
+}
+
+.header::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background: rgba(0,0,0,0.25);
+}
+
+.header h1 {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    animation: floatText 3s ease-in-out infinite;
+}
+
+@keyframes floatText {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.header p {
+    position: relative;
+    max-width: 800px;
+    margin: 15px auto 0;
+}
+
+/* ===== Back Button ===== */
+.back-btn {
+    display:block;
+    margin:25px auto 40px;
+    padding:12px 25px;
+    background:#88B04B;
+    color:#fff;
+    border-radius:50px;
+    text-decoration:none;
+    width:fit-content;
+}
+
+/* ===== Playlist ===== */
+.playlist-section {
+    max-width:1200px;
+    margin:0 auto 60px;
+    padding:40px 30px;
+    background:#FFF9F0;
+    border-radius:25px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.15);
+}
+
+.playlist-container {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:25px;
+}
+
+.song-card {
+    background:#FFF9F0;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.song-card:hover {
+    transform:scale(1.05);
+}
+
+.song-card img {
+    width:100%;
+    height:350px;
+    object-fit:cover;
+}
+
+.song-card h3 {
+    font-family:'Playfair Display', serif;
+    text-align:center;
+    margin:15px 10px;
+}
+
+.song-card audio {
+    width:90%;
+    margin:0 auto 15px;
+    display:block;
+}
+
+/* ===== Back to Top Button (SAME AS PROFILE) ===== */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    background: #88B04B;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    transition: background 0.3s, transform 0.3s;
+}
+
+#backToTop:hover {
+    background: #4A3425;
+    transform: translateY(-5px);
+}
+
+/* ===== Footer ===== */
+footer {
+    background:linear-gradient(135deg, #4A3425, #6B4F38);
+    color:#F6F2E9;
+    padding:30px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>My Digital Journey</h2>
+    <div>
+        <a href="homepage.html">Home</a>
+        <a href="profile.html" class="active">About Me</a>
+        <a href="skills.html">Skills</a>
+        <a href="education.html">Education</a>
+        <a href="internship.html">Internship</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<section class="header">
+    <h1>My Playlist</h1>
+    <p>Enjoy a collection of my favorite songs that inspire my journey.</p>
+</section>
+
+<a href="profile.html" class="back-btn">← Back to Profile</a>
+
+<div class="playlist-section">
+<div class="playlist-container">
+
+<div class="song-card">
+<img src="images/born to die.jpg">
+<h3>Lana Del Rey – Born To Die</h3>
+<audio controls><source src="audio/lana-del-rey-born-to-die-128-ytshorts.savetube.me.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="images/brooklyn baby.jpg">
+<h3>Lana Del Rey – Brooklyn Baby</h3>
+<audio controls><source src="audio/lana-del-rey-brooklyn-baby-official-music-video-128-ytshorts.savetube.me.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="images/music to watch boy.jpg">
+<h3>Lana Del Rey – Music To Watch Boys To</h3>
+<audio controls><source src="audio/lana-del-rey-music-to-watch-boys-to-128-ytshorts.savetube.me.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="images/is there someone else.jpg">
+<h3>The Weeknd – Is There Someone Else</h3>
+<audio controls><source src="audio/the-weeknd-is-there-someone-else-audio-128-ytshorts.savetube.me.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="images/timeless.jpg">
+<h3>The Weeknd – Timeless</h3>
+<audio controls><source src="audio/the-weeknd-playboi-carti-timeless-128-ytshorts.savetube.me.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="images/cry for me">
+<h3>The Weeknd – Cry For Me</h3>
+<audio controls><source src="audio/the-weeknd-cry-for-me-official-music-video-128-ytshorts.savetube.me.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="images/golden brown.png">
+<h3>Golden Brown</h3>
+<audio controls><source src="audio/golden-brown-128-ytshorts.savetube.me.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="images/lilith siren.png">
+<h3>Lilith Siren</h3>
+<audio controls><source src="audio/lilith-128-ytshorts.savetube.me.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="images/ophelia.jpg">
+<h3>Taylor Swift – The Fate of Ophelia</h3>
+<audio controls><source src="audio/taylor-swift-the-fate-of-ophelia-128-ytshorts.savetube.me.mp3"></audio>
+</div>
+
+</div>
+</div>
+
+<!-- Back to Top Button -->
+<button id="backToTop" onclick="scrollToTop()">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<footer>
+<p>© 2025 Nurul Aniza Ismail Hashim | My Digital Journey</p>
+<p><i>Creativity begins when curiosity meets courage.</i></p>
+</footer>
+
+<script>
+window.onscroll = function () {
+    const btn = document.getElementById("backToTop");
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btn.style.display = "block";
+    } else {
+        btn.style.display = "none";
+    }
+};
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
